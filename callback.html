@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CreepyVinyl giriş</title>
+</head>
+<body style="font-family:sans-serif;max-width:480px;margin:auto;padding:16px;background:#1C1F22;color:#E6EAEE">
+<h2>CreepyVinyl</h2>
+<p id="d">Kod okunuyor...</p>
+<p><a id="g" href="#" style="display:none;background:#E8772E;color:#1C1F22;padding:12px 18px;border-radius:8px;text-decoration:none">Cihaza gönder</a></p>
+<p>Bağlantı açılmazsa (bazı Android telefonlar) kodu kopyalayıp cihaz panelindeki "Kod elle girilecekse" kutusuna yapıştırın.</p>
+<textarea id="k" rows="6" style="width:100%" readonly></textarea>
+<p><button id="b">Kodu kopyala</button></p>
+<script>
+const p = new URLSearchParams(location.search);
+const c = p.get('code'), s = p.get('state'), e = p.get('error');
+const k = document.getElementById('k'), g = document.getElementById('g'), d = document.getElementById('d');
+if (c) {
+  k.value = c;
+  d.textContent = 'Kod hazır. Telefon cihazla aynı Wi-Fi ağındayken "Cihaza gönder"e dokunun.';
+  g.href = 'http://creepyvinyl.local/kod?c=' + encodeURIComponent(c) + '&s=' + encodeURIComponent(s || '');
+  g.style.display = 'inline-block';
+} else {
+  d.textContent = 'Kod yok: ' + (e || 'bilinmeyen hata');
+}
+document.getElementById('b').onclick = () => { k.select(); navigator.clipboard.writeText(k.value); };
+</script>
+</body>
+</html>
